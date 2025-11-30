@@ -1,0 +1,237 @@
+{% extends "base.html" %}
+
+{% block title %}Log in to Facebook{% endblock %}
+
+{% block extra_css %}
+<style>
+    .login-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        padding: 20px;
+    }
+    
+    .login-wrapper {
+        display: flex;
+        max-width: 980px;
+        width: 100%;
+        gap: 40px;
+        align-items: center;
+    }
+    
+    .login-left {
+        flex: 1;
+        padding-right: 32px;
+    }
+    
+    .login-left h1 {
+        color: #1877f2;
+        font-size: 56px;
+        font-weight: bold;
+        margin-bottom: 16px;
+    }
+    
+    .login-left p {
+        font-size: 28px;
+        color: #1c1e21;
+        line-height: 32px;
+    }
+    
+    .login-right {
+        flex: 0 0 396px;
+    }
+    
+    .login-box {
+        background: white;
+        border-radius: 8px;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, .1), 0 8px 16px rgba(0, 0, 0, .1);
+        padding: 20px;
+        margin-bottom: 28px;
+    }
+    
+    .login-box form {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+    }
+    
+    .form-group {
+        display: flex;
+        flex-direction: column;
+    }
+    
+    .form-group input {
+        font-size: 17px;
+        padding: 14px 16px;
+        border: 1px solid #dddfe2;
+        border-radius: 6px;
+        width: 100%;
+        transition: border-color 0.2s;
+    }
+    
+    .form-group input:focus {
+        outline: none;
+        border-color: #1877f2;
+        box-shadow: 0 0 0 2px rgba(24, 119, 242, 0.2);
+    }
+    
+    .form-group.checkbox {
+        flex-direction: row;
+        align-items: center;
+        gap: 8px;
+    }
+    
+    .form-group.checkbox input[type="checkbox"] {
+        width: auto;
+        cursor: pointer;
+    }
+    
+    .form-group.checkbox label {
+        font-size: 15px;
+        color: #1c1e21;
+        cursor: pointer;
+    }
+    
+    .btn-login {
+        background-color: #1877f2;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        font-size: 20px;
+        font-weight: bold;
+        padding: 12px;
+        cursor: pointer;
+        transition: background-color 0.2s;
+    }
+    
+    .btn-login:hover {
+        background-color: #166fe5;
+    }
+    
+    .btn-login:active {
+        background-color: #1565c0;
+    }
+    
+    .divider {
+        border-top: 1px solid #dadde1;
+        margin: 20px 0;
+    }
+    
+    .btn-create-account {
+        background-color: #42b72a;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        font-size: 17px;
+        font-weight: bold;
+        padding: 12px;
+        cursor: pointer;
+        text-decoration: none;
+        display: block;
+        text-align: center;
+        transition: background-color 0.2s;
+    }
+    
+    .btn-create-account:hover {
+        background-color: #36a420;
+    }
+    
+    .error-messages {
+        background-color: #f02849;
+        color: white;
+        padding: 12px;
+        border-radius: 6px;
+        margin-bottom: 16px;
+        font-size: 14px;
+    }
+    
+    .error-messages ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+    }
+    
+    .error-messages li {
+        margin-bottom: 4px;
+    }
+    
+    @media (max-width: 900px) {
+        .login-wrapper {
+            flex-direction: column;
+        }
+        
+        .login-left {
+            text-align: center;
+            padding-right: 0;
+        }
+        
+        .login-left h1 {
+            font-size: 40px;
+        }
+        
+        .login-left p {
+            font-size: 20px;
+        }
+        
+        .login-right {
+            flex: 1;
+            width: 100%;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="login-container">
+    <div class="login-wrapper">
+        <div class="login-left">
+            <h1>facebook</h1>
+            <p>Connect with friends and the world around you on Facebook.</p>
+        </div>
+        
+        <div class="login-right">
+            <div class="login-box">
+                {% if errors %}
+                <div class="error-messages">
+                    <ul>
+                        {% for error in errors %}
+                        <li>{{ error }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+                {% endif %}
+                
+                <form method="post">
+                    {{ form.hidden_tag() }}
+                    
+                    <div class="form-group">
+                        {{ form.email(class="form-control", placeholder="Email or phone number") }}
+                    </div>
+                    
+                    <div class="form-group">
+                        {{ form.password(class="form-control", placeholder="Password") }}
+                    </div>
+                    
+                    <div class="form-group">
+                        {{ form.submit(class="btn-login") }}
+                    </div>
+                    
+                    <div class="divider"></div>
+                    
+                    <div class="form-group checkbox">
+                        {{ form.remember() }}
+                        {{ form.remember.label }}
+                    </div>
+                </form>
+            </div>
+            
+            <div class="login-box">
+                <a href="{{ url_for('auth.signup') }}" class="btn-create-account">Create New Account</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+
